@@ -13,7 +13,7 @@
     <meta property="og:description" content="Founder of Cars24. Essays on car ownership in India, trust as the product, AI-native companies, and staying clear-eyed while the stakes rise.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vikramchopra.in/">
-    <meta property="og:image" content="https://vikramchopra.in/media/site-social.jpg?v=517b7bc">
+    <meta property="og:image" content="https://vikramchopra.in/media/site-social.jpg?v=332ba39">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Social preview for Essays by Vikram Chopra.">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Essays by Vikram Chopra">
     <meta name="twitter:description" content="Founder of Cars24. Essays on car ownership in India, trust as the product, AI-native companies, and staying clear-eyed while the stakes rise.">
-    <meta name="twitter:image" content="https://vikramchopra.in/media/site-social.jpg?v=517b7bc">
+    <meta name="twitter:image" content="https://vikramchopra.in/media/site-social.jpg?v=332ba39">
     <meta name="twitter:image:alt" content="Social preview for Essays by Vikram Chopra.">
     <meta name="theme-color" content="#f4ecdf">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -33,7 +33,12 @@
         const root = document.documentElement;
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        const storedTheme = localStorage.getItem(storageKey);
+        let storedTheme = null;
+        try {
+          storedTheme = localStorage.getItem(storageKey);
+        } catch (_) {
+          // Storage can be unavailable in private or restricted browser contexts.
+        }
         const activeTheme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : systemTheme;
         root.dataset.theme = activeTheme;
         if (themeMeta) {
@@ -41,7 +46,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="/styles.css?v=517b7bc">
+    <link rel="stylesheet" href="/styles.css?v=332ba39">
   </head>
   <body class="home-page">
 
@@ -98,7 +103,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/the-coming-decade-of-car-ownership-in-india/" aria-label="Open The Second-Owner Decade">
-      <img src="/media/the-coming-decade-of-car-ownership-in-india-editorial-preview.jpg?v=517b7bc" alt="Two dotted arches meet at a handover point, representing ownership passing to the next person." loading="lazy">
+      <img src="/media/the-coming-decade-of-car-ownership-in-india-editorial-preview.jpg?v=332ba39" alt="Two dotted arches meet at a handover point, representing ownership passing to the next person." loading="lazy">
     </a>
 
     </article>
@@ -110,7 +115,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/used-car-ownership-is-a-lending-problem/" aria-label="Open The EMI Comes Before the Car">
-      <img src="/media/used-car-ownership-is-a-lending-problem-editorial-preview.jpg?v=517b7bc" alt="A bridge formed from blue dots spans a gap, representing the monthly payment that makes ownership reachable." loading="lazy">
+      <img src="/media/used-car-ownership-is-a-lending-problem-editorial-preview.jpg?v=332ba39" alt="A bridge formed from blue dots spans a gap, representing the monthly payment that makes ownership reachable." loading="lazy">
     </a>
 
     </article>
@@ -122,7 +127,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/the-greenest-car-in-india-is-the-one-already-built/" aria-label="Open The Greenest Car May Already Exist">
-      <img src="/media/the-greenest-car-in-india-is-the-one-already-built-editorial-preview.jpg?v=517b7bc" alt="A circular form of white dots continues around an open centre, representing a useful vehicle staying in circulation." loading="lazy">
+      <img src="/media/the-greenest-car-in-india-is-the-one-already-built-editorial-preview.jpg?v=332ba39" alt="A circular form of white dots continues around an open centre, representing a useful vehicle staying in circulation." loading="lazy">
     </a>
 
     </article>
@@ -134,7 +139,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/indias-road-deaths-are-a-trust-problem-not-a-traffic-problem/" aria-label="Open What India Must Learn From Its Road Deaths">
-      <img src="/media/indias-road-deaths-are-a-trust-problem-not-a-traffic-problem-editorial-preview.jpg?v=517b7bc" alt="Blue dots form a road with an interrupted stretch, representing the gaps between crash records, response, and learning." loading="lazy">
+      <img src="/media/indias-road-deaths-are-a-trust-problem-not-a-traffic-problem-editorial-preview.jpg?v=332ba39" alt="Blue dots form a road with an interrupted stretch, representing the gaps between crash records, response, and learning." loading="lazy">
     </a>
 
     </article>
@@ -146,7 +151,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/why-we-are-not-selling-cars/" aria-label="Open Why We Are Not Selling Cars">
-      <img src="/media/why-we-are-not-selling-cars-editorial-preview.jpg?v=517b7bc" alt="A protective arch of white dots surrounds an open space, representing dependable ownership beyond the sale." loading="lazy">
+      <img src="/media/why-we-are-not-selling-cars-editorial-preview.jpg?v=332ba39" alt="A protective arch of white dots surrounds an open space, representing dependable ownership beyond the sale." loading="lazy">
     </a>
 
     </article>
@@ -166,7 +171,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/scale-is-a-learning-problem/" aria-label="Open Companies Scale at the Speed They Learn">
-      <img src="/media/scale-is-a-learning-problem-editorial-preview.jpg?v=517b7bc" alt="An expanding spiral of blue dots represents a company learning and becoming more capable as it grows." loading="lazy">
+      <img src="/media/scale-is-a-learning-problem-editorial-preview.jpg?v=332ba39" alt="An expanding spiral of blue dots represents a company learning and becoming more capable as it grows." loading="lazy">
     </a>
 
     </article>
@@ -178,7 +183,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/ai-native-is-not-ai-first/" aria-label="Open AI Changes the Shape of the Company">
-      <img src="/media/ai-native-is-not-ai-first-editorial-preview.jpg?v=517b7bc" alt="A folded lattice of white dots opens outward, representing a company redesigning how context moves and decisions are made." loading="lazy">
+      <img src="/media/ai-native-is-not-ai-first-editorial-preview.jpg?v=332ba39" alt="A folded lattice of white dots opens outward, representing a company redesigning how context moves and decisions are made." loading="lazy">
     </a>
 
     </article>
@@ -190,7 +195,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/builder-is-the-only-role-left/" aria-label="Open We Deleted Every Title Except Builder">
-      <img src="/media/builder-is-the-only-role-left-editorial-preview.jpg?v=517b7bc" alt="Blue dots form a complete rounded loop, representing a Builder seeing the work through to completion." loading="lazy">
+      <img src="/media/builder-is-the-only-role-left-editorial-preview.jpg?v=332ba39" alt="Blue dots form a complete rounded loop, representing a Builder seeing the work through to completion." loading="lazy">
     </a>
 
     </article>
@@ -202,7 +207,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/execution-problems-begin-as-trust-problems/" aria-label="Open The Conversation Before the Postmortem">
-      <img src="/media/execution-problems-begin-as-trust-problems-editorial-preview.jpg?v=517b7bc" alt="Two fields of white dots meet across a narrow opening, representing an honest conversation before a missed commitment." loading="lazy">
+      <img src="/media/execution-problems-begin-as-trust-problems-editorial-preview.jpg?v=332ba39" alt="Two fields of white dots meet across a narrow opening, representing an honest conversation before a missed commitment." loading="lazy">
     </a>
 
     </article>
@@ -214,7 +219,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/ai-will-do-for-consumer-what-saas-did-for-software/" aria-label="Open AI Will Let India Export Consumer Companies">
-      <img src="/media/ai-will-do-for-consumer-what-saas-did-for-software-editorial-preview.jpg?v=517b7bc" alt="Blue dots spread outward from a common starting point, representing Indian consumer companies carrying what they learn across markets." loading="lazy">
+      <img src="/media/ai-will-do-for-consumer-what-saas-did-for-software-editorial-preview.jpg?v=332ba39" alt="Blue dots spread outward from a common starting point, representing Indian consumer companies carrying what they learn across markets." loading="lazy">
     </a>
 
     </article>
@@ -234,7 +239,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/paranoid-survive-regulated-thrive/" aria-label="Open The Paranoid Survive. The Regulated Thrive.">
-      <img src="/media/paranoid-survive-regulated-thrive-editorial-preview.jpg?v=517b7bc" alt="White dotted waves settle into a steady rhythm, representing vigilance that leaves room for clear judgment." loading="lazy">
+      <img src="/media/paranoid-survive-regulated-thrive-editorial-preview.jpg?v=332ba39" alt="White dotted waves settle into a steady rhythm, representing vigilance that leaves room for clear judgment." loading="lazy">
     </a>
 
     </article>
@@ -246,7 +251,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/who-taught-you-to-want-this/" aria-label="Open Who Taught You to Want This?">
-      <img src="/media/who-taught-you-to-want-this-editorial-preview.jpg?v=517b7bc" alt="Offset tracks of blue dots circle an open centre, representing desires shaped by the people we compare ourselves with." loading="lazy">
+      <img src="/media/who-taught-you-to-want-this-editorial-preview.jpg?v=332ba39" alt="Offset tracks of blue dots circle an open centre, representing desires shaped by the people we compare ourselves with." loading="lazy">
     </a>
 
     </article>
@@ -258,7 +263,7 @@
       </a>
 
     <a class="home-archive-visual" href="/posts/you-judge-others-by-character-and-yourself-by-circumstance/" aria-label="Open Before You Call Someone Careless">
-      <img src="/media/you-judge-others-by-character-and-yourself-by-circumstance-editorial-preview.jpg?v=517b7bc" alt="Overlapping lenses made of white dots reveal a shared centre, representing the context behind another person’s behaviour." loading="lazy">
+      <img src="/media/you-judge-others-by-character-and-yourself-by-circumstance-editorial-preview.jpg?v=332ba39" alt="Overlapping lenses made of white dots reveal a shared centre, representing the context behind another person’s behaviour." loading="lazy">
     </a>
 
     </article>
@@ -277,11 +282,11 @@
         </div>
         <div class="subscribe-actions">
 
-    <form class="subscribe-form subscribe-form-home" method="post" action="https://buttondown.com/api/emails/embed-subscribe/vikramchopra" data-subscribe-form data-subscribe-source="home" data-submitting-label="Continuing...">
+    <form class="subscribe-form subscribe-form-home" method="post" action="https://buttondown.com/api/emails/embed-subscribe/vikramchopra" data-subscribe-form data-state="idle" data-subscribe-source="home" data-submitting-label="Continuing...">
       <label class="sr-only" for="subscribe-email-home">Email address</label>
       <div class="subscribe-input-row">
         <input class="subscribe-input" id="subscribe-email-home" name="email" type="email" placeholder="Email address" autocomplete="email" required>
-        <button class="subscribe-submit" type="submit" data-subscribe-submit>Subscribe</button>
+        <button class="subscribe-submit" type="submit" data-subscribe-submit data-state="idle">Subscribe</button>
       </div>
       <p class="subscribe-fine-print">After you submit, Buttondown may ask for a quick verification and will then send a confirmation email.</p>
     </form>
@@ -474,27 +479,27 @@
       </div>
       <div class="culture-doc-grid">
         <article class="culture-doc-card">
-      <a class="culture-doc-cover" href="/media/docs/flatland.pdf?v=517b7bc" target="_blank" rel="noreferrer">
-        <img src="/media/docs/flatland-cover-01.png?v=517b7bc" alt="Flatland cover" loading="lazy">
+      <a class="culture-doc-cover" href="/media/docs/flatland.pdf?v=332ba39" target="_blank" rel="noreferrer">
+        <img src="/media/docs/flatland-cover-01.png?v=332ba39" alt="Flatland cover" loading="lazy">
       </a>
       <div class="culture-doc-copy">
         <p class="culture-doc-meta">Culture book - 33 pages</p>
         <h3>Flatland</h3>
         <p>An operating note for a flatter, faster Cars24: builder ownership, open information, AI-native work, and clarity over hierarchy.</p>
         <div class="culture-doc-actions">
-          <a class="button-link" href="/media/docs/flatland.pdf?v=517b7bc" target="_blank" rel="noreferrer">Open PDF</a>
+          <a class="button-link" href="/media/docs/flatland.pdf?v=332ba39" target="_blank" rel="noreferrer">Open PDF</a>
         </div>
       </div>
     </article><article class="culture-doc-card">
-      <a class="culture-doc-cover" href="/media/docs/cars24-values.pdf?v=517b7bc" target="_blank" rel="noreferrer">
-        <img src="/media/docs/values-cover-01.png?v=517b7bc" alt="Our Values cover" loading="lazy">
+      <a class="culture-doc-cover" href="/media/docs/cars24-values.pdf?v=332ba39" target="_blank" rel="noreferrer">
+        <img src="/media/docs/values-cover-01.png?v=332ba39" alt="Our Values cover" loading="lazy">
       </a>
       <div class="culture-doc-copy">
         <p class="culture-doc-meta">Culture book - 22 pages</p>
         <h3>Our Values</h3>
         <p>Five values for how Cars24 works: customer love, ownership, truth, high standards, and becoming better humans through work.</p>
         <div class="culture-doc-actions">
-          <a class="button-link" href="/media/docs/cars24-values.pdf?v=517b7bc" target="_blank" rel="noreferrer">Open PDF</a>
+          <a class="button-link" href="/media/docs/cars24-values.pdf?v=332ba39" target="_blank" rel="noreferrer">Open PDF</a>
         </div>
       </div>
     </article>
@@ -522,6 +527,7 @@
       </div>
 
     <button class="quote-copy-button" type="button" data-quote-copy hidden>Copy quote</button>
+    <span class="sr-only" data-interaction-status aria-live="polite" aria-atomic="true"></span>
     <script>
       (() => {
         const storageKey = "vikram-theme";
@@ -531,11 +537,22 @@
         const quoteButton = document.querySelector("[data-quote-copy]");
         const quoteRegion = document.querySelector(".article-body");
         const themeMeta = document.querySelector('meta[name="theme-color"]');
+        const interactionStatus = document.querySelector("[data-interaction-status]");
+        const setInteractionState = (element, state, label, announcement = label) => {
+          if (!element) return;
+          element.dataset.state = state;
+          if (label !== undefined) element.textContent = label;
+          if (interactionStatus) {
+            interactionStatus.dataset.state = state;
+            if (announcement) interactionStatus.textContent = announcement;
+          }
+        };
 
         if (button) {
           const applyTheme = (theme) => {
             root.dataset.theme = theme;
             button.dataset.themeState = theme;
+            button.dataset.state = theme;
             button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
             button.querySelector("[data-theme-label]").textContent = theme === "dark" ? "Light" : "Dark";
             if (themeMeta) {
@@ -547,41 +564,52 @@
 
           button.addEventListener("click", () => {
             const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-            localStorage.setItem(storageKey, nextTheme);
+            try {
+              localStorage.setItem(storageKey, nextTheme);
+            } catch (_) {
+              // Keep the current-page preference even when it cannot be persisted.
+            }
             applyTheme(nextTheme);
+            setInteractionState(button, nextTheme, undefined, nextTheme === "dark" ? "Dark mode enabled" : "Light mode enabled");
           });
         }
 
         if (shareButton) {
+          shareButton.dataset.idleLabel = shareButton.textContent;
+          shareButton.dataset.state = "idle";
           shareButton.addEventListener("click", async () => {
             const url = shareButton.dataset.shareUrl || window.location.href;
             const title = shareButton.dataset.shareTitle || document.title;
-            const previousLabel = shareButton.textContent;
+            const previousLabel = shareButton.dataset.idleLabel || shareButton.textContent;
+            if (shareButton.dataset.state === "sharing") return;
+            setInteractionState(shareButton, "sharing", "Sharing…", "Sharing link");
+            shareButton.disabled = true;
 
             try {
               if (navigator.share) {
                 await navigator.share({ title, url });
+                setInteractionState(shareButton, "shared", "Shared", "Link shared");
               } else {
                 await navigator.clipboard.writeText(url);
-                shareButton.textContent = "Copied";
-                window.setTimeout(() => {
-                  shareButton.textContent = previousLabel;
-                }, 1600);
+                setInteractionState(shareButton, "copied", "Copied", "Link copied");
               }
             } catch (error) {
               if (error && error.name === "AbortError") {
+                setInteractionState(shareButton, "idle", previousLabel, "Share cancelled");
+                shareButton.disabled = false;
                 return;
               }
               try {
                 await navigator.clipboard.writeText(url);
-                shareButton.textContent = "Copied";
-                window.setTimeout(() => {
-                  shareButton.textContent = previousLabel;
-                }, 1600);
+                setInteractionState(shareButton, "copied", "Copied", "Link copied");
               } catch (_) {
-                shareButton.textContent = previousLabel;
+                setInteractionState(shareButton, "failed", "Copy failed", "Could not share or copy link");
               }
             }
+            window.setTimeout(() => {
+              setInteractionState(shareButton, "idle", previousLabel, "");
+              shareButton.disabled = false;
+            }, 1600);
           });
         }
 
@@ -611,6 +639,9 @@
               source: form.dataset.subscribeSource || "unknown"
             });
             form.classList.add("is-submitting");
+            form.dataset.state = "submitting";
+            form.setAttribute("aria-busy", "true");
+            submitButton.dataset.state = "submitting";
             submitButton.textContent = nextLabel;
             submitButton.disabled = true;
           });
@@ -618,6 +649,7 @@
 
         if (quoteButton && quoteRegion) {
           const baseLabel = "Copy quote";
+          quoteButton.dataset.state = "idle";
 
           const normalizeSelection = (value) => {
             return String(value || "")
@@ -627,7 +659,7 @@
 
           const hideQuoteButton = () => {
             quoteButton.hidden = true;
-            quoteButton.textContent = baseLabel;
+            setInteractionState(quoteButton, "idle", baseLabel, "");
           };
 
           const updateQuoteButton = () => {
@@ -654,6 +686,7 @@
             quoteButton.dataset.quoteTitle = pageTitle;
             quoteButton.dataset.quoteUrl = window.location.href;
             quoteButton.hidden = false;
+            quoteButton.dataset.state = "available";
 
             const maxLeft = Math.max(12, window.innerWidth - quoteButton.offsetWidth - 12);
             const left = Math.min(
@@ -683,15 +716,18 @@
             }
 
             const payload = '"' + quoteText + '"\n\nSource: Vikram Chopra, "' + quoteTitle + '"\n' + quoteUrl;
+            quoteButton.disabled = true;
+            setInteractionState(quoteButton, "copying", "Copying quote", "Copying quote");
 
             try {
               await navigator.clipboard.writeText(payload);
-              quoteButton.textContent = "Copied quote";
+              setInteractionState(quoteButton, "copied", "Copied quote", "Quote copied");
             } catch (_) {
-              quoteButton.textContent = "Copy failed";
+              setInteractionState(quoteButton, "failed", "Copy failed", "Could not copy quote");
             }
 
             window.setTimeout(() => {
+              quoteButton.disabled = false;
               hideQuoteButton();
             }, 1400);
           });
@@ -738,6 +774,7 @@
             for (const item of tocSections) {
               const isActive = item.section.id === id;
               item.link.classList.toggle("is-active", isActive);
+              item.link.dataset.state = isActive ? "active" : "inactive";
               item.link.setAttribute("aria-current", isActive ? "true" : "false");
             }
           };

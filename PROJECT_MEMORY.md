@@ -85,3 +85,9 @@
 - Refreshed all 13 share thumbnails and article covers with distinct semantic dot forms, Arapey serif type, and the established blue/lavender creative system. Square versions and editable, self-contained SVG source files are included. Arapey's font licence accompanies the assets.
 - New assets use the existing slug followed by editorial-preview, editorial-article or editorial-cover. Old assets remain as history; the old visual-generation script still addresses the legacy set.
 - Verified all 13 headline/image pairs and share metadata on phone and desktop layouts, no horizontal overflow, and all 39 export dimensions and type bounds. Production build, output verification and SEO audit passed.
+
+## Browser interaction states, 9 November 2026
+
+- The shared page renderer exposes explicit `data-state` values for theme, share, subscribe, quote-copy, and table-of-contents interactions. These values are documented in `README.md` and should stay stable for accessibility checks and browser automation.
+- Share and quote-copy outcomes are announced through an `aria-live` region. Theme preference still works for the current page when browser storage is unavailable.
+- Verified strict build, site output, SEO audit, and desktop/mobile visual screenshots after the renderer change.

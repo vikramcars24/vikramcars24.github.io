@@ -1033,7 +1033,12 @@ function renderDocument({
         const root = document.documentElement;
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        const storedTheme = localStorage.getItem(storageKey);
+        let storedTheme = null;
+        try {
+          storedTheme = localStorage.getItem(storageKey);
+        } catch (_) {
+          // Storage can be unavailable in private or restricted browser contexts.
+        }
         const activeTheme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : systemTheme;
         root.dataset.theme = activeTheme;
         if (themeMeta) {
@@ -1046,6 +1051,7 @@ function renderDocument({
   <body class="${escapeAttribute(bodyClass)}">
     ${content}
     <button class="quote-copy-button" type="button" data-quote-copy hidden>Copy quote</button>
+    <span class="sr-only" data-interaction-status aria-live="polite" aria-atomic="true"></span>
     <script>
       (() => {
         const storageKey = "vikram-theme";
@@ -1055,11 +1061,22 @@ function renderDocument({
         const quoteButton = document.querySelector("[data-quote-copy]");
         const quoteRegion = document.querySelector(".article-body");
         const themeMeta = document.querySelector('meta[name="theme-color"]');
+        const interactionStatus = document.querySelector("[data-interaction-status]");
+        const setInteractionState = (element, state, label, announcement = label) => {
+          if (!element) return;
+          element.dataset.state = state;
+          if (label !== undefined) element.textContent = label;
+          if (interactionStatus) {
+            interactionStatus.dataset.state = state;
+            if (announcement) interactionStatus.textContent = announcement;
+          }
+        };
 
         if (button) {
           const applyTheme = (theme) => {
             root.dataset.theme = theme;
             button.dataset.themeState = theme;
+            button.dataset.state = theme;
             button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
             button.querySelector("[data-theme-label]").textContent = theme === "dark" ? ${JSON.stringify(site.ui.themeLight)} : ${JSON.stringify(site.ui.themeDark)};
             if (themeMeta) {
@@ -1071,41 +1088,52 @@ function renderDocument({
 
           button.addEventListener("click", () => {
             const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-            localStorage.setItem(storageKey, nextTheme);
+            try {
+              localStorage.setItem(storageKey, nextTheme);
+            } catch (_) {
+              // Keep the current-page preference even when it cannot be persisted.
+            }
             applyTheme(nextTheme);
+            setInteractionState(button, nextTheme, undefined, nextTheme === "dark" ? "Dark mode enabled" : "Light mode enabled");
           });
         }
 
         if (shareButton) {
+          shareButton.dataset.idleLabel = shareButton.textContent;
+          shareButton.dataset.state = "idle";
           shareButton.addEventListener("click", async () => {
             const url = shareButton.dataset.shareUrl || window.location.href;
             const title = shareButton.dataset.shareTitle || document.title;
-            const previousLabel = shareButton.textContent;
+            const previousLabel = shareButton.dataset.idleLabel || shareButton.textContent;
+            if (shareButton.dataset.state === "sharing") return;
+            setInteractionState(shareButton, "sharing", "Sharing…", "Sharing link");
+            shareButton.disabled = true;
 
             try {
               if (navigator.share) {
                 await navigator.share({ title, url });
+                setInteractionState(shareButton, "shared", "Shared", "Link shared");
               } else {
                 await navigator.clipboard.writeText(url);
-                shareButton.textContent = ${JSON.stringify(site.ui.copied)};
-                window.setTimeout(() => {
-                  shareButton.textContent = previousLabel;
-                }, 1600);
+                setInteractionState(shareButton, "copied", ${JSON.stringify(site.ui.copied)}, "Link copied");
               }
             } catch (error) {
               if (error && error.name === "AbortError") {
+                setInteractionState(shareButton, "idle", previousLabel, "Share cancelled");
+                shareButton.disabled = false;
                 return;
               }
               try {
                 await navigator.clipboard.writeText(url);
-                shareButton.textContent = ${JSON.stringify(site.ui.copied)};
-                window.setTimeout(() => {
-                  shareButton.textContent = previousLabel;
-                }, 1600);
+                setInteractionState(shareButton, "copied", ${JSON.stringify(site.ui.copied)}, "Link copied");
               } catch (_) {
-                shareButton.textContent = previousLabel;
+                setInteractionState(shareButton, "failed", "Copy failed", "Could not share or copy link");
               }
             }
+            window.setTimeout(() => {
+              setInteractionState(shareButton, "idle", previousLabel, "");
+              shareButton.disabled = false;
+            }, 1600);
           });
         }
 
@@ -1135,6 +1163,9 @@ function renderDocument({
               source: form.dataset.subscribeSource || "unknown"
             });
             form.classList.add("is-submitting");
+            form.dataset.state = "submitting";
+            form.setAttribute("aria-busy", "true");
+            submitButton.dataset.state = "submitting";
             submitButton.textContent = nextLabel;
             submitButton.disabled = true;
           });
@@ -1142,6 +1173,7 @@ function renderDocument({
 
         if (quoteButton && quoteRegion) {
           const baseLabel = "Copy quote";
+          quoteButton.dataset.state = "idle";
 
           const normalizeSelection = (value) => {
             return String(value || "")
@@ -1151,7 +1183,7 @@ function renderDocument({
 
           const hideQuoteButton = () => {
             quoteButton.hidden = true;
-            quoteButton.textContent = baseLabel;
+            setInteractionState(quoteButton, "idle", baseLabel, "");
           };
 
           const updateQuoteButton = () => {
@@ -1178,6 +1210,7 @@ function renderDocument({
             quoteButton.dataset.quoteTitle = pageTitle;
             quoteButton.dataset.quoteUrl = window.location.href;
             quoteButton.hidden = false;
+            quoteButton.dataset.state = "available";
 
             const maxLeft = Math.max(12, window.innerWidth - quoteButton.offsetWidth - 12);
             const left = Math.min(
@@ -1207,15 +1240,18 @@ function renderDocument({
             }
 
             const payload = '"' + quoteText + '"\\n\\nSource: Vikram Chopra, "' + quoteTitle + '"\\n' + quoteUrl;
+            quoteButton.disabled = true;
+            setInteractionState(quoteButton, "copying", "Copying quote", "Copying quote");
 
             try {
               await navigator.clipboard.writeText(payload);
-              quoteButton.textContent = "Copied quote";
+              setInteractionState(quoteButton, "copied", "Copied quote", "Quote copied");
             } catch (_) {
-              quoteButton.textContent = "Copy failed";
+              setInteractionState(quoteButton, "failed", "Copy failed", "Could not copy quote");
             }
 
             window.setTimeout(() => {
+              quoteButton.disabled = false;
               hideQuoteButton();
             }, 1400);
           });
@@ -1262,6 +1298,7 @@ function renderDocument({
             for (const item of tocSections) {
               const isActive = item.section.id === id;
               item.link.classList.toggle("is-active", isActive);
+              item.link.dataset.state = isActive ? "active" : "inactive";
               item.link.setAttribute("aria-current", isActive ? "true" : "false");
             }
           };
@@ -1515,11 +1552,11 @@ function renderSubscribeForm(site, variant) {
   const formId = `subscribe-email-${variant}`;
 
   return `
-    <form class="subscribe-form subscribe-form-${variant}" method="post" action="${escapeAttribute(subscribe.action)}" data-subscribe-form data-subscribe-source="${escapeAttribute(variant)}" data-submitting-label="${escapeAttribute(subscribe.submittingLabel)}">
+    <form class="subscribe-form subscribe-form-${variant}" method="post" action="${escapeAttribute(subscribe.action)}" data-subscribe-form data-state="idle" data-subscribe-source="${escapeAttribute(variant)}" data-submitting-label="${escapeAttribute(subscribe.submittingLabel)}">
       <label class="sr-only" for="${escapeAttribute(formId)}">${escapeHtml(subscribe.placeholder)}</label>
       <div class="subscribe-input-row">
         <input class="subscribe-input" id="${escapeAttribute(formId)}" name="email" type="email" placeholder="${escapeAttribute(subscribe.placeholder)}" autocomplete="email" required>
-        <button class="subscribe-submit" type="submit" data-subscribe-submit>${escapeHtml(subscribe.button)}</button>
+        <button class="subscribe-submit" type="submit" data-subscribe-submit data-state="idle">${escapeHtml(subscribe.button)}</button>
       </div>
       <p class="subscribe-fine-print">${escapeHtml(subscribe.finePrint)}</p>
     </form>

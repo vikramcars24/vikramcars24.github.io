@@ -11,6 +11,18 @@ A minimal essay site inspired by the clean, text-first feel of [darioamodei.com]
 
 The generated website lives in `dist/`, which you can deploy to Netlify, Vercel, GitHub Pages, or any static host.
 
+## Browser interaction states
+
+The shared document renderer in `scripts/build.mjs` exposes interaction state in each control's `data-state` attribute. This keeps the rendered UI inspectable without relying on button text or CSS classes.
+
+- Theme: `light` or `dark` on `[data-theme-toggle]`. A storage failure keeps the choice active for the current page.
+- Share: `idle`, `sharing`, `shared`, `copied`, or `failed` on `[data-share-button]`.
+- Subscribe: `idle` or `submitting` on `[data-subscribe-form]` and its submit button.
+- Quote: `idle`, `available`, `copying`, `copied`, or `failed` on `[data-quote-copy]`.
+- Table of contents: `active` or `inactive` on each `.essay-toc a` link.
+
+Action results are also announced through the shared `[data-interaction-status]` live region. Keep these state names stable when changing the controls so accessibility checks and browser automation can observe the same transitions.
+
 ## Post format
 
 Each post uses simple front matter:
